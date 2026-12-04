@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="HelloWorld" extends="Group"> 
-<script type="text/brightscript" uri="pkg:/components/helloworld.brs" />
-<script type="text/brightscript" uri="pkg:/components/rules.brs" />
+<component name="chess" extends="Group"> 
+<script type="text/brightscript" uri="pkg:/components/chess.brs" />
+<script type="text/brightscript" uri="pkg:/components/chessrules.brs" />
 	<children>
        
        <Poster
