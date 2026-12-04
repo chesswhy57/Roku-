@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="master" extends="Group"> 
+<script type="text/brightscript" uri="pkg:/components/master.brs" />
+	<children>
+    <Group id="menuGroup">
+       <Rectangle 
+       id="mouse"
+       text="Mouse"
+       width="30"
+       height="30"
+       />
+       <Poster
+       id="myPoster"
+       uri="pkg:/images/chess_board.png"
+       width="400"
+       height="225"
+       translation="[100, 100]" />
+      <Rectangle
+      id="testsRectangle"
+      color="#00a6a0"
+      width="1280"
+      height="160"
+      translation="[0,400]" />
+
+      <Rectangle
+      id="testRectangle"
+      color="0x880088FF"
+      width="1280"
+      height="60"
+      translation="[0,0]" />
+
+      <Label id="myLabel" 
+      	text="Start"
+      	width="580" 
+      	height="320" 
+      	horizAlign="center"
+      	vertAlign="center"
+        translation = "[700,0]" 
+      	/>
+    </Group>
+    </children>
+     
+</component>
+
