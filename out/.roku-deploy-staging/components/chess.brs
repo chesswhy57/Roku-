@@ -164,12 +164,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         m.xposition=540
         m.yposition=345
         m.menuonfoucs=false
-        m.myStartButton.focusable = false
-        m.myResignButton.focusable = false
         m.highlighter.translation=[m.xposition,m.yposition]
         print m.menuonfoucs
         print m.xposition
         print m.yposition
     end if 
-
 end function 
