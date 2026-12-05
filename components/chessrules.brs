@@ -2,14 +2,14 @@
 'When pawn promotes does not check the contorol of the new queen
 'Try removing pieces and piecesid to speed it up
 function fakeinit()
-    m.board=["wr","wn","wb","wq","wk","wb","wn","wr",
+    m.board=["wr","wn","wb","wk","wq","wb","wn","wr",
      "wp","wp","wp","wp","wp","wp","wp","wp",
      "bl","bl","bl","bl","bl","bl","bl","bl",
      "bl","bl","bl","bl","bl","bl","bl","bl",
      "bl","bl","bl","bl","bl","bl","bl","bl",
      "bl","bl","bl","bl","bl","bl","bl","bl",
      "bp","bp","bp","bp","bp","bp","bp","bp",
-     "br","bn","bb","bq","bk","bb","bn","br"]
+     "br","bn","bb","bk","bq","bb","bn","br"]
 
     m.players=1
     if m.players=1 then

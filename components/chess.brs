@@ -90,6 +90,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         else
             thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             tempid=indexOf(m.piecesloc,m.selctedselctedsquare)
+            if listHas(m.validmovesss,thissquare) then
             if indexOf(m.piecesloc,thissquare)<>-1
                 a=indexOf(m.piecesloc,thissquare)
                 m.top.findNode("piece"+(a).toStr()).visible=false
@@ -98,7 +99,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             m.piecesloc[tempid]=thissquare
             if listHas(m.validmovesss,thissquare)
                 if m.turn=1
-
                     whitemove(m.selctedselctedsquare,thissquare)
                     m.turn=0
                 else
@@ -111,9 +111,10 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 zxcv.translation=[85+65*(8*(asdf/8-Int(asdf/8)))+2.5,85+65*Int((asdf)/8)+2.5]
             end if
             for a=0 to 27
-                    hi=m.top.findNode("movedot"+(a).toStr())
-                    hi.visible=false
-                end for
+                hi=m.top.findNode("movedot"+(a).toStr())
+                hi.visible=false
+            end for
+            end if
             m.selctedselctedsquare=-2
             print m.piecesloc
             
