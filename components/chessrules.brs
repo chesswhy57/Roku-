@@ -2,7 +2,6 @@
 'When pawn promotes does not check the contorol of the new queen
 'Try removing pieces and piecesid to speed it up
 function fakeinit()
-            
     m.board=["wr","wn","wb","wq","wk","wb","wn","wr",
      "wp","wp","wp","wp","wp","wp","wp","wp",
      "bl","bl","bl","bl","bl","bl","bl","bl",
@@ -74,6 +73,10 @@ function listHas(arr as object, val as integer) as boolean
     end for
     return false
 end function
+
+''''''''''''''''''''''''''''''''''''''''''''''''
+'''''''''''''''''''''''''''''''''''''''''''''''''
+''''''''''''''''''''''''''''''''''''''''''''''''''
 sub validincheckmoves(a as integer,places as integer,change as integer,color as string)
     print("reached validincheckmoves")
     if color="b"
@@ -247,13 +250,15 @@ sub slidepiece(a as integer, color as integer, change as integer, lefthit =-2 as
     places=0
     while hitpiece=0
         places=places+change
+        
         if a+places>63 or a+places<0 or (a+1) mod 8=righthit or (a) mod 8=lefthit
-            exit while
+            exitwhile
         end if
         if (a+places+1) mod 8=righthit or (a+places) mod 8=lefthit or m.board[(a+places)]<>"bl"
             hitpiece=1
-        controlchanges(a,places,color)
         end if
+        controlchanges(a,places,color)
+        
     end while
 end sub
 

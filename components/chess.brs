@@ -67,6 +67,7 @@ end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if press and not m.menuonfoucs and key="OK" then 
+        print "hi"
         if m.selctedselctedsquare =-2
             print "Turn: "m.turn.toStr()
             m.selctedselctedsquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
