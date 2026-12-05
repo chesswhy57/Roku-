@@ -14,7 +14,7 @@ function init()
     48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]
     m.myLabel.color="0x72D7EEFF"
     
-    images=["wr","wn","wb","wq","wk","wb","wn","wr","wp","wp","wp","wp","wp","wp","wp","wp"]
+    images=["wr","wn","wb","wk","wq","wb","wn","wr","wp","wp","wp","wp","wp","wp","wp","wp"]
     
     menuonfoucs=true
     for i = 0 to 15
@@ -30,7 +30,7 @@ function init()
         end if
         m.top.appendChild(myRectangle)
     end for
-    images=["bp","bp","bp","bp","bp","bp","bp","bp","br","bn","bb","bq","bk","bb","bn","br"]
+    images=["bp","bp","bp","bp","bp","bp","bp","bp","br","bn","bb","bk","bq","bb","bn","br"]
     for i = 0 to 15
         myRectangle = CreateObject("roSGNode", "Poster")
         myRectangle.width = 60
