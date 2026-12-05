@@ -102,7 +102,6 @@ function removinginvalidmove(piecestemp,piecestempid,sidebw as string)' might ch
     else
         tempcheck=m.blackcheck
     end if
-    
     firsttemploop=0
     for firsti=0  to piecestemp.count()-1 'mabye change firsttemploop to firsti if it causes errors
         if piecestempid[firsttemploop]<>indexOf(m.board,sidebw)
@@ -155,7 +154,7 @@ sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,chang
     while a+places>0 and a+places<64 and (a) mod 8<>borderL and (a+1) mod 8<>borderR
         places=places+change
         if a+places<0 or a+places>63 or (a) mod 8=borderL or (a+1) mod 8=borderR then exitwhile'Mabye remove this if stamtnet or change it
-        if Left(m.board[a+places],1)=cfpC and m.board[a+places]<>"bl" then apin=a+places
+        if Left(m.board[a+places],1)=Left(m.board[a],1) and m.board[a+places]<>"bl" then apin=a+places' put cfpC if break
         if m.board[a+places]<>"bl" and apin<>-2
             if m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q"
                 removinginvalidpins(a,apin,change)
@@ -415,7 +414,9 @@ sub controlprocedure()
         end if
     end if        
 '       ##############
-    
+    for i=0 to 7
+        print m.board[i*8+0].toStr()+" "+m.board[i*8+1].toStr()+" "+m.board[i*8+2].toStr()+" "+m.board[i*8+3].toStr()+" "+m.board[i*8+4].toStr()+" "+m.board[i*8+5].toStr()+" "+m.board[i*8+6].toStr()+" "+m.board[i*8+7].toStr()
+    end for
     if m.blackcheck.count()<>0
         templist=removinginvalidmove(m.piecesblack,m.piecesblackid,"bk")
         m.piecesblack=templist[0]

@@ -10,11 +10,10 @@ function init()
     m.myResignButton = m.top.findNode("resignbutton")
     m.myLabel.font.size=150
     m.validmovesss=[]
-    m.piecesloc=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
-    48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]
+    m.piecesloc=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]
     m.myLabel.color="0x72D7EEFF"
     
-    images=["wr","wn","wb","wq","wk","wb","wn","wr","wp","wp","wp","wp","wp","wp","wp","wp"]
+    images=["wr","wn","wb","wk","wq","wb","wn","wr","wp","wp","wp","wp","wp","wp","wp","wp"]
     
     menuonfoucs=true
     for i = 0 to 15
@@ -30,7 +29,7 @@ function init()
         end if
         m.top.appendChild(myRectangle)
     end for
-    images=["bp","bp","bp","bp","bp","bp","bp","bp","br","bn","bb","bq","bk","bb","bn","br"]
+    images=["bp","bp","bp","bp","bp","bp","bp","bp","br","bn","bb","bk","bq","bb","bn","br"]
     for i = 0 to 15
         myRectangle = CreateObject("roSGNode", "Poster")
         myRectangle.width = 60
@@ -67,7 +66,6 @@ end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if press and not m.menuonfoucs and key="OK" then 
-        print "hi"
         if m.selctedselctedsquare =-2
             print "Turn: "m.turn.toStr()
             m.selctedselctedsquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
@@ -77,7 +75,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             else
                 if not listHas(m.piecesblackid,m.selctedselctedsquare) then m.selctedselctedsquare=-2
             end if
-
             if m.selctedselctedsquare<>-2
                 asdf=indexOf(m.piecesid,m.selctedselctedsquare)
                 for a=0 to m.pieces[indexOf(m.piecesid,m.selctedselctedsquare)].count()-1
@@ -90,36 +87,36 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         else
             thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             tempid=indexOf(m.piecesloc,m.selctedselctedsquare)
-            if indexOf(m.piecesloc,thissquare)<>-1
-                a=indexOf(m.piecesloc,thissquare)
-                m.top.findNode("piece"+(a).toStr()).visible=false
-                m.piecesloc[a]=-1
-            end if
-            m.piecesloc[tempid]=thissquare
+            
+            
+            
             if listHas(m.validmovesss,thissquare)
+                if indexOf(m.piecesloc,thissquare)<>-1 and listHas(m.validmovesss,thissquare)
+                    a=indexOf(m.piecesloc,thissquare)
+                    m.top.findNode("piece"+(a).toStr()).visible=false
+                    m.piecesloc[a]=-1
+                end if
                 if m.turn=1
-
                     whitemove(m.selctedselctedsquare,thissquare)
                     m.turn=0
                 else
                     blackmove(m.selctedselctedsquare,thissquare)
                     m.turn=1
                 end if
+                m.piecesloc[tempid]=thissquare
                 controlprocedure()
                 zxcv=m.top.findNode("piece"+(tempid).toStr())
                 asdf=thissquare
                 zxcv.translation=[85+65*(8*(asdf/8-Int(asdf/8)))+2.5,85+65*Int((asdf)/8)+2.5]
             end if
             for a=0 to 27
-                    hi=m.top.findNode("movedot"+(a).toStr())
-                    hi.visible=false
-                end for
+                hi=m.top.findNode("movedot"+(a).toStr())
+                hi.visible=false
+            end for
             m.selctedselctedsquare=-2
-            print m.piecesloc
             
         end if
     else
-        print "hi"
         if press and key="OK" then print m.menuonfoucs
     end if
     if press and key="down"  then

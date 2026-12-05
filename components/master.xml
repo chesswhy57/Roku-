@@ -5,7 +5,6 @@
     <Group id="menuGroup">
        <Rectangle 
        id="mouse"
-       text="Mouse"
        width="30"
        height="30"
        />
