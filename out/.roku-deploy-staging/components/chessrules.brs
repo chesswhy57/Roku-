@@ -257,9 +257,6 @@ sub slidepiece(a as integer, color as integer, change as integer, lefthit =-2 as
         if (a+places+1) mod 8=righthit or (a+places) mod 8=lefthit or m.board[(a+places)]<>"bl"
             hitpiece=1
         end if
-        if Right(m.board[a],1)="q"
-            print "Place " +places.toStr()+" Change "+change.toStr()+" A "+a.toStr()
-        end if
         controlchanges(a,places,color)
         
     end while

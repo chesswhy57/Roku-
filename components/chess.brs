@@ -96,7 +96,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 m.piecesloc[a]=-1
             end if
             m.piecesloc[tempid]=thissquare
-
             if listHas(m.validmovesss,thissquare)
                 if m.turn=1
 
@@ -117,8 +116,11 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 end for
             m.selctedselctedsquare=-2
             print m.piecesloc
+            
         end if
-
+    else
+        print "hi"
+        if press and key="OK" then print m.menuonfoucs
     end if
     if press and key="down"  then
         if m.menuonfoucs then
@@ -167,4 +169,5 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         print m.xposition
         print m.yposition
     end if 
+
 end function 
