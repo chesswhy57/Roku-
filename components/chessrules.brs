@@ -318,12 +318,12 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
     else
         if a<8 then m.board[a]="bq" 'return     
         if (a+1) mod 8 <>0
-            m.controlw[(a-7)]=m.controlw[(a-7)]-1
+            m.controlb[(a-7)]=m.controlb[(a-7)]-1
             if a-7= indexOf(m.board,"wk") then m.whitecheck.push(a)
             if Left(m.board[a-7],1)<>color and m.board[a-7]<>"bl" then m.pieces[m.pieces.count()-1].push(a-7)''Possible error
         end if
         if (a) mod 8<>0
-            m.controlw[(a-9)]=m.controlw[(a-9)]-1
+            m.controlb[(a-9)]=m.controlb[(a-9)]-1
             if a-9= indexOf(m.board,"wk") then m.whitecheck.push(a)
             if Left(m.board[a-9],1)<>color and m.board[a-9]<>"bl" then m.pieces[m.pieces.count()-1].push(a-9)
         end if
@@ -417,9 +417,8 @@ sub controlprocedure()
         end if
     end if        
 '       ##############
-    for i=0 to 7
-        print m.board[i*8+0].toStr()+" "+m.board[i*8+1].toStr()+" "+m.board[i*8+2].toStr()+" "+m.board[i*8+3].toStr()+" "+m.board[i*8+4].toStr()+" "+m.board[i*8+5].toStr()+" "+m.board[i*8+6].toStr()+" "+m.board[i*8+7].toStr()
-    end for
+    
+    
     if m.blackcheck.count()<>0
         templist=removinginvalidmove(m.piecesblack,m.piecesblackid,"bk")
         m.piecesblack=templist[0]
@@ -430,6 +429,21 @@ sub controlprocedure()
         m.pieceswhite=templist[0]
         m.pieceswhiteid=templist[1]
     end if
+    for i=0 to 7
+        tempstring=""
+        for l=0 to 7
+            tempstring= tempstring+ m.board[i*8+l].toStr()+" "
+        end for
+        tempstring=tempstring+" | "
+        for l=0 to 7
+            tempstring= tempstring+ m.controlw[i*8+l].toStr()+" "
+        end for
+        print tempstring
+    end for
+    print "Black Moves "
+    print FormatJson(m.piecesblack)
+    print "Black check"
+    print FormatJson(m.blackcheck)
 end sub
 sub checkcontrol()
     for a =0 to 63
