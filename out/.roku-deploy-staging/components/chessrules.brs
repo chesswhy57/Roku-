@@ -135,7 +135,7 @@ sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer)
     temploop=0
     while temploop <= m.pieces[pinpiece].count()-1
         if m.pieces[pinpiece][temploop] mod abs(change)<>a mod abs(change)'fix for all directions###
-            m.pieces[pinpiece].pop(temploop)
+            m.pieces[pinpiece].delete(temploop)
             temploop-=1
         end if
         if temploop=m.pieces[pinpiece].count()-1 then exitwhile
@@ -144,7 +144,7 @@ sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer)
 end sub
 sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,change=-8 as integer,types="r" as string)
     places=0
-    apin=-2
+    apin=-2'59,0,-3,-9,"b"
     cfpC=Left(m.board[a],1) 'the color
     if cfpC="w"
         cfpOC="b"
@@ -153,16 +153,19 @@ sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,chang
     end if
     while a+places>0 and a+places<64 and (a) mod 8<>borderL and (a+1) mod 8<>borderR
         places=places+change
-        if a+places<0 or a+places>63 or (a) mod 8=borderL or (a+1) mod 8=borderR then exitwhile'Mabye remove this if stamtnet or change it
+        if a+places<0 or a+places>63 or (a) mod 8=borderL or (a+1) mod 8=borderR then exitwhile'Mabye remove +places for mode
         if Left(m.board[a+places],1)=Left(m.board[a],1) and m.board[a+places]<>"bl" then apin=a+places' put cfpC if break
-        if m.board[a+places]<>"bl" and apin<>-2
-            if m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q"
+        if m.board[a+places]<>"bl" 
+            if (m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q") and apin<>-2
                 removinginvalidpins(a,apin,change)
             else
-                apin=-2
-                exitwhile
+                if apin<>a+places
+                    apin=-2
+                    exitwhile
+                end if
             end if
         end if
+
         if (m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q") and apin=-2
             print("from checkforpins| cahnge "+str(change))
             validincheckmoves(a,places,change,Left(m.board[a],1))
