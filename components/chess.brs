@@ -65,7 +65,7 @@ function init()
 end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if press and not m.menuonfoucs and key="OK" then 
+    if not m.menuonfoucs and key="OK" then 
         if m.selctedselctedsquare =-2
             print "Turn: "m.turn.toStr()
             m.selctedselctedsquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
@@ -117,7 +117,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             
         end if
     else
-        if press and key="OK" then print m.menuonfoucs
+        if key="OK" then print m.menuonfoucs
     end if
     if press and key="down"  then
         if m.menuonfoucs then
@@ -161,6 +161,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         m.xposition=540
         m.yposition=345
         m.menuonfoucs=false
+        
         m.highlighter.translation=[m.xposition,m.yposition]
         print m.menuonfoucs
         print m.xposition
