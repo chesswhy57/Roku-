@@ -159,7 +159,7 @@ sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,chang
             if (m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q") and apin<>-2
                 removinginvalidpins(a,apin,change)
             else
-                if apin<>a+places
+                if apin<>a+places and apin<>-2
                     apin=-2
                     exitwhile
                 end if
