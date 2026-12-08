@@ -50,15 +50,12 @@ function fakeinit()
 end function 
 
 sub whitemovemade(thepiece as integer,themove as integer)
-    m.d50move[0]+=1
-    m.d50move[1]+=1
+    
     whitemove(thepiece,themove)
     
 end sub
 
 sub moveblack(thepiece as integer,themove as integer)
-    m.d50move[0]+=1
-    m.d50move[1]+=1
     m.turn=1
     blackmove(thepiece,themove)
 end sub
@@ -492,6 +489,7 @@ sub controlprocedure()
     if m.d50move[0]=0 or m.d50move[1]=0 then m.mem=[]
     FEN()
     print m.mem
+    print m.d50move
 
 end sub
 
@@ -538,6 +536,10 @@ sub eachCheckForPins(types as integer)
     checkforpins(types,0,-3,-9,"b")
 end sub
 sub whitemove(thepiece as integer,themove as integer)
+
+    m.d50move[0]=m.d50move[0]+1
+    m.d50move[1]=m.d50move[1]+1
+
     if m.pieceswhite.count()=0 or (m.pieceswhite.count())=0 or m.d50move[0]=100 or m.d50move[1]=100 
         gameover=True
         print("Game is over")
@@ -547,7 +549,7 @@ sub whitemove(thepiece as integer,themove as integer)
     moveto=themove
     indexs=thepiece
     if m.board[indexs]="wp" then m.d50move[1]=0
-    if m.baord[moveto]<>"bl" then m.d50move[0]=0
+    if m.board[moveto]<>"bl" then m.d50move[0]=0
 
     if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp"
             m.enpassent=moveto-8
@@ -580,6 +582,9 @@ end sub
 
 sub blackmove(thepiece as integer,themove as integer)
 
+    m.d50move[0]=m.d50move[0]+1
+    m.d50move[1]=m.d50move[1]+1
+
     if m.piecesblack.count()=0 or m.gameover or m.d50move[0]=100 or m.d50move[1]=100
         m.gameover=true
         print("Game is over")
@@ -589,7 +594,7 @@ sub blackmove(thepiece as integer,themove as integer)
     moveto=themove
     indexs=thepiece
     if m.board[indexs]="bp" then m.d50move[1]=0
-    if m.baord[moveto]<>"bl" then m.d50move[0]=0
+    if m.board[moveto]<>"bl" then m.d50move[0]=0
     if indexs>47 and indexs<56 and moveto>31 and moveto<40 and m.board[indexs]="bp"
             m.enpassent=moveto+8
             m.enpassentside=-8
