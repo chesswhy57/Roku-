@@ -488,6 +488,17 @@ sub controlprocedure()
     print FormatJson(m.whitecheck)
     if m.d50move[0]=0 or m.d50move[1]=0 then m.mem=[]
     FEN()
+    templist=m.mem
+    possible=[]
+    A=0
+    while A < m.mem.count()
+        if indexOf(m.mem,m.mem[a]) =-1
+            templist.delete(a)
+        else 
+            possible.push(a)
+        end if
+    end while
+
     print m.mem
     print m.d50move
 
