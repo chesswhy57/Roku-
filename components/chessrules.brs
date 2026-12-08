@@ -444,10 +444,10 @@ sub controlprocedure()
         end for
         print tempstring
     end for
-    print "Black Moves "
-    print FormatJson(m.piecesblack)
-    print "Black check"
-    print FormatJson(m.blackcheck)
+    print "White Moves "
+    print FormatJson(m.pieceswhite)
+    print "White check"
+    print FormatJson(m.whitecheck)
 end sub
 sub checkcontrol()
     for a =0 to 63
@@ -492,7 +492,7 @@ sub eachCheckForPins(types as integer)
     checkforpins(types,0,-3,-9,"b")
 end sub
 sub whitemove(thepiece as integer,themove as integer)
-    if m.pieceswhite.count()=0 or (m.pieceswhite.count())=0 or 3or m.d50move[0]=100 or m.d50move[1]=100 
+    if m.pieceswhite.count()=0 or (m.pieceswhite.count())=0 or m.d50move[0]=100 or m.d50move[1]=100 
         gameover=True
         print("Game is over")
         return
@@ -502,7 +502,6 @@ sub whitemove(thepiece as integer,themove as integer)
     if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp" and false
             m.enpassent=moveto-8
             m.enpassentside=8
-            
     end if
     if moveto=m.enpassent and false
         m.board[m.enpassent+m.enpassentside]="bl"
@@ -517,6 +516,7 @@ sub whitemove(thepiece as integer,themove as integer)
     end if
     m.board[moveto]=m.board[indexs]
     m.board[indexs]="bl"
+    print(m.enpassent)
 end sub
 
 sub blackmove(thepiece as integer,themove as integer)

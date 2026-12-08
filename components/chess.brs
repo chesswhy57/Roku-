@@ -93,6 +93,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                     m.piecesloc[a]=-1
                 end if
                 if m.turn=1
+                    print("hello??")
                     whitemove(m.selctedselctedsquare,thissquare)
                     m.turn=0
                 else

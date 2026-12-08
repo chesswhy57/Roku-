@@ -36,7 +36,6 @@ function init()
         myRectangle.height = 60
         myRectangle.id = "piece"+(i+16).toStr()   
         myRectangle.uri = "pkg:/images/"+images[i].toStr()+".png" 
-        
         if i>7 then
            myRectangle.translation = [85+(i-8)*65+2.5, 475+65*(Int((i/8)))+2.5]
         else
@@ -65,13 +64,7 @@ function init()
 end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if press and key="OK"
-        print "hi"
-    end if
-    if key="OK"
-        print "hi"
-    end if
-    if not m.menuonfoucs and key="OK" then 
+    if press and not m.menuonfoucs and key="OK" then 
         if m.selctedselctedsquare =-2
             print "Turn: "m.turn.toStr()
             m.selctedselctedsquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
@@ -93,9 +86,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         else
             thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             tempid=indexOf(m.piecesloc,m.selctedselctedsquare)
-            
-            
-            
             if listHas(m.validmovesss,thissquare)
                 if indexOf(m.piecesloc,thissquare)<>-1 and listHas(m.validmovesss,thissquare)
                     a=indexOf(m.piecesloc,thissquare)
@@ -103,6 +93,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                     m.piecesloc[a]=-1
                 end if
                 if m.turn=1
+                    print("hello??")
                     whitemove(m.selctedselctedsquare,thissquare)
                     m.turn=0
                 else
@@ -120,7 +111,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 hi.visible=false
             end for
             m.selctedselctedsquare=-2
-            
         end if
     else
         if key="OK" then print m.menuonfoucs
@@ -167,7 +157,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         m.xposition=540
         m.yposition=345
         m.menuonfoucs=false
-        
         m.highlighter.translation=[m.xposition,m.yposition]
         print m.menuonfoucs
         print m.xposition
