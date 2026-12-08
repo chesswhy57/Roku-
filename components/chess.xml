@@ -10,7 +10,11 @@
        width="650"
        height="650"
        translation="[20, 20]" />
+       <Label id="gamefinish"
+       text="White wins"
+       translation="[700,380]"
 
+        />
 
       <Label id="myLabel" 
       	text="Chess!"

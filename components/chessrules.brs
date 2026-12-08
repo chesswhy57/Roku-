@@ -30,6 +30,8 @@ function fakeinit()
     m.piecesblackid=[]
     m.blackcheck=[]
     m.whitecheck=[]
+    m.enpassent=-1
+    m.enpassentside=0
     m.d50move=[0,0]
     m.whitecastle=[True,True,True]' not Kingmoved,Kingside rook not moved,queenside rook not moved
     m.blackcastle=[True,True,True]
@@ -40,21 +42,22 @@ function fakeinit()
     m.controlb=[0,1,1,1,1,1,1,0,1,1,1,4,4,1,1,1,2,2,3,2,2,3,2,2,0,0,0,0,0,0,0,0,0,0,0,
     0,0,0,0,0,-2,-2,-3,-2,-2,-3,-2,-2,-1,-1,-1,-4,-4,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,0]
     move ="a8"
-    m.d50move[0]+=1
-    m.d50move[1]+=1
+    
     
     controlprocedure()
    
 end function 
 
 sub whitemovemade(thepiece as integer,themove as integer)
-    
+    m.d50move[0]+=1
+    m.d50move[1]+=1
     whitemove(thepiece,themove)
-    print "does this happen"
     
 end sub
 
 sub moveblack(thepiece as integer,themove as integer)
+    m.d50move[0]+=1
+    m.d50move[1]+=1
     m.turn=1
     blackmove(thepiece,themove)
 end sub
@@ -299,6 +302,7 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
     m.pieces.push([])
     if color="w" then
         if a>55 then m.board[a]="wq" 'return     
+        
         if (a+1) mod 8 <>0
             m.controlw[(a+9)]=m.controlw[(a+9)]+1
             if a+9= indexOf(m.board,"bk") then m.blackcheck.push(a)
@@ -488,13 +492,21 @@ sub eachCheckForPins(types as integer)
     checkforpins(types,0,-3,-9,"b")
 end sub
 sub whitemove(thepiece as integer,themove as integer)
-    if m.pieceswhite.count()=0 and (m.pieceswhite.count())=0 and 3=2'and m.pieceswhite[0].count()
+    if m.pieceswhite.count()=0 or (m.pieceswhite.count())=0 or 3or m.d50move[0]=100 or m.d50move[1]=100 
         gameover=True
         print("Game is over")
         return
     end if
     moveto=themove
     indexs=thepiece
+    if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp" and false
+            m.enpassent=moveto-8
+            m.enpassentside=8
+            
+    end if
+    if moveto=m.enpassent and false
+        m.board[m.enpassent+m.enpassentside]="bl"
+    end if
     if moveto=6 and m.board[indexs]="wk" and indexs=4
         board[63]="bl"
         board[61]="br"
@@ -509,7 +521,7 @@ end sub
 
 sub blackmove(thepiece as integer,themove as integer)
 
-    if m.piecesblack.count()=0 or (m.piecesblack.count()=0 ) or m.gameover'and m.piecesblack[0].count()=0
+    if m.piecesblack.count()=0 or m.gameover or m.d50move[0]=100 or m.d50move[1]=100
         m.gameover=true
         print("Game is over")
         return
