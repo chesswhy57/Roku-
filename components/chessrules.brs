@@ -33,7 +33,7 @@ function fakeinit()
     m.whitecheck=[]
     m.enpassent=-1
     m.enpassentside=0
-    m.d50move=[0,0]
+    m.d50move=[0,0]'capture, pawn
     m.whitecastle=[True,True,True]' not Kingmoved,Kingside rook not moved,queenside rook not moved
     m.blackcastle=[True,True,True]
     m.gameover=False
@@ -489,6 +489,7 @@ sub controlprocedure()
     print FormatJson(m.pieceswhite)
     print "White check"
     print FormatJson(m.whitecheck)
+    if m.d50move[0]=0 or m.d50move[1]=0 then m.mem=[]
     FEN()
     print m.mem
 
@@ -545,7 +546,9 @@ sub whitemove(thepiece as integer,themove as integer)
     
     moveto=themove
     indexs=thepiece
-    
+    if m.board[indexs]="wp" then m.d50move[1]=0
+    if m.baord[moveto]<>"bl" then m.d50move[0]=0
+
     if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp"
             m.enpassent=moveto-8
             m.enpassentside=8
@@ -582,8 +585,11 @@ sub blackmove(thepiece as integer,themove as integer)
         print("Game is over")
         return
     end if
+    
     moveto=themove
     indexs=thepiece
+    if m.board[indexs]="bp" then m.d50move[1]=0
+    if m.baord[moveto]<>"bl" then m.d50move[0]=0
     if indexs>47 and indexs<56 and moveto>31 and moveto<40 and m.board[indexs]="bp"
             m.enpassent=moveto+8
             m.enpassentside=-8
