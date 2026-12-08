@@ -136,6 +136,9 @@ sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer)
     print("reached removinginvalidpins")
     pinpiece=indexOf(m.piecesid,thepinpiece)
     temploop=0
+    if pinpiece=-1
+        return
+    end if
     while temploop <= m.pieces[pinpiece].count()-1
         if m.pieces[pinpiece][temploop] mod abs(change)<>a mod abs(change)'fix for all directions###
             m.pieces[pinpiece].delete(temploop)
@@ -306,12 +309,12 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
         if (a+1) mod 8 <>0
             m.controlw[(a+9)]=m.controlw[(a+9)]+1
             if a+9= indexOf(m.board,"bk") then m.blackcheck.push(a)
-            if Left(m.board[a+9],1)<>color and m.board[a+9]<>"bl" then m.pieces[m.pieces.count()-1].push(a+9)
+            if (Left(m.board[a+9],1)<>color or a+9=m.enpassent) and m.board[a+9]<>"bl" then m.pieces[m.pieces.count()-1].push(a+9)
         end if
         if (a) mod 8<>0
             m.controlw[(a+7)]=m.controlw[(a+7)]+1
             if a+7= indexOf(m.board,"bk") then m.blackcheck.push(a)
-            if Left(m.board[a+7],1)<>color and m.board[a+7]<>"bl" then m.pieces[m.pieces.count()-1].push(a+7)
+            if (Left(m.board[a+7],1)<>color or a+7=m.enpassent) and m.board[a+7]<>"bl" then m.pieces[m.pieces.count()-1].push(a+7)
         end if
         if m.board[a+8]="bl"
             m.pieces[m.pieces.count()-1].push(a+8)
@@ -421,8 +424,6 @@ sub controlprocedure()
         end if
     end if        
 '       ##############
-    
-    
     if m.blackcheck.count()<>0
         templist=removinginvalidmove(m.piecesblack,m.piecesblackid,"bk")
         m.piecesblack=templist[0]
@@ -492,7 +493,6 @@ sub eachCheckForPins(types as integer)
     checkforpins(types,0,-3,-9,"b")
 end sub
 sub whitemove(thepiece as integer,themove as integer)
-    print("why???")
     if m.pieceswhite.count()=0 or (m.pieceswhite.count())=0 or m.d50move[0]=100 or m.d50move[1]=100 
         gameover=True
         print("Game is over")
@@ -500,12 +500,11 @@ sub whitemove(thepiece as integer,themove as integer)
     end if
     moveto=themove
     indexs=thepiece
-    print("hello fromvwhitemove")
-    if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp" and false
+    if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp"
             m.enpassent=moveto-8
             m.enpassentside=8
     end if
-    if moveto=m.enpassent and false
+    if moveto=m.enpassent and m.enpassentside<>8
         m.board[m.enpassent+m.enpassentside]="bl"
     end if
     if moveto=6 and m.board[indexs]="wk" and indexs=4
@@ -518,7 +517,11 @@ sub whitemove(thepiece as integer,themove as integer)
     end if
     m.board[moveto]=m.board[indexs]
     m.board[indexs]="bl"
-    print(m.enpassent)
+    if m.enpassentside=-8
+        m.enpassent=-1
+        m.enpassentside=0
+    end if
+    print("En"+m.enpassent.toStr())
 end sub
 
 sub blackmove(thepiece as integer,themove as integer)
@@ -530,7 +533,13 @@ sub blackmove(thepiece as integer,themove as integer)
     end if
     moveto=themove
     indexs=thepiece
-
+    if indexs>47 and indexs<56 and moveto>31 and moveto<40 and m.board[indexs]="bp"
+            m.enpassent=moveto+8
+            m.enpassentside=-8
+    end if
+    if moveto=m.enpassent and m.enpassentside<>-8
+        m.board[m.enpassent+m.enpassentside]="bl"
+    end if
         print("valid move")
     if moveto=62 and m.board[indexs]="bk" and indexs=60
         board[63]="bl"
@@ -542,7 +551,11 @@ sub blackmove(thepiece as integer,themove as integer)
     end if
     m.board[moveto]=m.board[indexs]
     m.board[indexs]="bl"
-        
+    if m.enpassentside=8
+        m.enpassent=-1
+        m.enpassentside=0
+    end if
+    
 '             #Casstle
 end sub
 
