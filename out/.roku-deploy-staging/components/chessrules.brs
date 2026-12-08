@@ -1,6 +1,7 @@
 'Fix pawn promotion
 'When pawn promotes does not check the contorol of the new queen
 'Try removing pieces and piecesid to speed it up
+'Error in valid kings move when in check
 function fakeinit()
     m.board=["wr","wn","wb","wk","wq","wb","wn","wr",
      "wp","wp","wp","wp","wp","wp","wp","wp",
@@ -10,7 +11,7 @@ function fakeinit()
      "bl","bl","bl","bl","bl","bl","bl","bl",
      "bp","bp","bp","bp","bp","bp","bp","bp",
      "br","bn","bb","bk","bq","bb","bn","br"]
-
+    m.mem=[]
     m.players=1
     if m.players=1 then
         if Rnd(2)=1 then
@@ -80,6 +81,38 @@ end function
 ''''''''''''''''''''''''''''''''''''''''''''''''
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ''''''''''''''''''''''''''''''''''''''''''''''''''
+
+sub FEN()
+    tempstring=""
+    count=0
+    for i=0 to 7
+        count=0
+        for k=0 to 7
+            if m.board[i*8+k]="bl"
+                count=count+1
+            end if
+            if m.board[i*8+k]<>"bl"
+                t=right(m.board[i*8+k],1)
+                if Left(m.board[i*8+k],1)="w" then t=UCase(right(m.board[i*8+k],1))
+                if count<>0
+                    tempstring=tempstring+count.toStr()+t
+                else
+                    tempstring=tempstring+t
+
+                end if
+                count=0
+            end if
+        end for
+        if count=8 
+            tempstring=tempstring+"8"
+        end if
+        print(tempstring)
+    end for
+    print(tempstring)
+    m.mem.push(tempstring)
+
+end sub
+
 sub validincheckmoves(a as integer,places as integer,change as integer,color as string)
     print("reached validincheckmoves")
     if color="b"
@@ -309,12 +342,12 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
         if (a+1) mod 8 <>0
             m.controlw[(a+9)]=m.controlw[(a+9)]+1
             if a+9= indexOf(m.board,"bk") then m.blackcheck.push(a)
-            if (Left(m.board[a+9],1)<>color or a+9=m.enpassent) and m.board[a+9]<>"bl" then m.pieces[m.pieces.count()-1].push(a+9)
+            if (Left(m.board[a+9],1)<>color) and (m.board[a+9]<>"bl" or a+9=m.enpassent) then m.pieces[m.pieces.count()-1].push(a+9)
         end if
         if (a) mod 8<>0
             m.controlw[(a+7)]=m.controlw[(a+7)]+1
             if a+7= indexOf(m.board,"bk") then m.blackcheck.push(a)
-            if (Left(m.board[a+7],1)<>color or a+7=m.enpassent) and m.board[a+7]<>"bl" then m.pieces[m.pieces.count()-1].push(a+7)
+            if (Left(m.board[a+7],1)<>color) and (m.board[a+7]<>"bl"or a+7=m.enpassent) then m.pieces[m.pieces.count()-1].push(a+7)
         end if
         if m.board[a+8]="bl"
             m.pieces[m.pieces.count()-1].push(a+8)
@@ -327,12 +360,12 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
         if (a+1) mod 8 <>0
             m.controlb[(a-7)]=m.controlb[(a-7)]-1
             if a-7= indexOf(m.board,"wk") then m.whitecheck.push(a)
-            if Left(m.board[a-7],1)<>color and m.board[a-7]<>"bl" then m.pieces[m.pieces.count()-1].push(a-7)''Possible error
+            if (Left(m.board[a-7],1)<>color ) and (m.board[a-7]<>"bl" or a-7=m.enpassent) then m.pieces[m.pieces.count()-1].push(a-7)''Possible error
         end if
         if (a) mod 8<>0
             m.controlb[(a-9)]=m.controlb[(a-9)]-1
             if a-9= indexOf(m.board,"wk") then m.whitecheck.push(a)
-            if Left(m.board[a-9],1)<>color and m.board[a-9]<>"bl" then m.pieces[m.pieces.count()-1].push(a-9)
+            if (Left(m.board[a-9],1)<>color) and (m.board[a-9]<>"bl" or a-9=m.enpassent) then m.pieces[m.pieces.count()-1].push(a-9)
         end if
         if m.board[a-8]="bl"
             m.pieces[m.pieces.count()-1].push(a-8)
@@ -377,21 +410,25 @@ sub controlprocedure()
     if indexOf(m.pieceswhiteid,wkposition)=-1 then whiteKingValidMove=false 
     if blackKingValidMove
         indexss=indexOf(m.piecesblackid,bkposition)
-        for i=0 to 7
-            if m.piecesblack[indexss].count()<=i then exit for
-            if m.controlw[m.piecesblack[indexss][i]]<>0 
-                m.piecesblack[indexss].delete(i)'might cahnge indexss to indexOf(m.piecesblackid.index,bkposition)
+        hi=0
+        while m.piecesblack[indexss].count()<=hi
+            if m.controlw[m.piecesblack[indexss][hi]]<>0 
+                m.piecesblack[indexss].delete(hi)'might cahnge indexss to indexOf(m.piecesblackid.index,bkposition)
+                hi--
             end if
-        end for
+            hi++
+        end while
     end if
     if whiteKingValidMove
         indexss=indexOf(m.pieceswhiteid,wkposition)
-        for i=0 to 7
-            if m.pieceswhite[indexss].count()<=i then exit for
-            if m.controlb[m.pieceswhite[indexss][i]]<>0 
-                m.pieceswhite[indexss].delete(i)'might cahnge indexss to indexOf(m.piecesblackid.index,bkposition)
+        hi=0
+        while m.pieceswhite[indexss].count()<=hi
+            if m.controlb[m.pieceswhite[indexss][hi]]<>0 
+                m.pieceswhite[indexss].delete(hi)'might cahnge indexss to indexOf(m.piecesblackid.index,bkposition)
+                hi--
             end if
-        end for
+            hi++
+        end while
     end if
     if m.blackcastle[0]
         if m.board[63]="bl" then m.blackcastle[1]=false   
@@ -443,13 +480,22 @@ sub controlprocedure()
         for l=0 to 7
             tempstring= tempstring+ m.controlw[i*8+l].toStr()+" "
         end for
+        tempstring=tempstring+" | "
+        for l=0 to 7
+            tempstring= tempstring+ m.controlb[i*8+l].toStr()+" "
+        end for
+
         print tempstring
     end for
     print "White Moves "
     print FormatJson(m.pieceswhite)
     print "White check"
     print FormatJson(m.whitecheck)
+    FEN()
+    print m.mem
+
 end sub
+
 sub checkcontrol()
     for a =0 to 63
         m.controlb[a]=0
@@ -498,14 +544,20 @@ sub whitemove(thepiece as integer,themove as integer)
         print("Game is over")
         return
     end if
+    
     moveto=themove
     indexs=thepiece
+    
     if indexs>7 and indexs<16 and moveto>23 and moveto<32 and m.board[indexs]="wp"
             m.enpassent=moveto-8
             m.enpassentside=8
     end if
     if moveto=m.enpassent and m.enpassentside<>8
         m.board[m.enpassent+m.enpassentside]="bl"
+        a=indexOf(m.piecesloc,moveto+m.enpassentside)
+        print a
+        print FormatJson(m.piecesloc)
+        m.top.findNode("piece"+(a).toStr()).visible=false
     end if
     if moveto=6 and m.board[indexs]="wk" and indexs=4
         board[63]="bl"
@@ -522,6 +574,7 @@ sub whitemove(thepiece as integer,themove as integer)
         m.enpassentside=0
     end if
     print("En"+m.enpassent.toStr())
+    
 end sub
 
 sub blackmove(thepiece as integer,themove as integer)
@@ -539,6 +592,8 @@ sub blackmove(thepiece as integer,themove as integer)
     end if
     if moveto=m.enpassent and m.enpassentside<>-8
         m.board[m.enpassent+m.enpassentside]="bl"
+        a=indexOf(m.piecesloc,moveto+m.enpassentside)
+        m.top.findNode("piece"+(a).toStr()).visible=false
     end if
         print("valid move")
     if moveto=62 and m.board[indexs]="bk" and indexs=60
@@ -555,6 +610,7 @@ sub blackmove(thepiece as integer,themove as integer)
         m.enpassent=-1
         m.enpassentside=0
     end if
+    print("En  "+m.enpassent.toStr())
     
 '             #Casstle
 end sub

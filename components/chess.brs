@@ -66,7 +66,6 @@ end function
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if press and not m.menuonfoucs and key="OK" then 
         if m.selctedselctedsquare =-2
-            print "Turn: "m.turn.toStr()
             m.selctedselctedsquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             if not listHas(m.piecesid,m.selctedselctedsquare) then m.selctedselctedsquare=-2
             if m.turn=1 
@@ -112,8 +111,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             end for
             m.selctedselctedsquare=-2
         end if
-    else
-        if key="OK" then print m.menuonfoucs
+        
     end if
     if press and key="down"  then
         if m.menuonfoucs then
