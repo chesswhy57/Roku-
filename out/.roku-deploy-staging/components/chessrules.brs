@@ -428,30 +428,30 @@ sub controlprocedure()
     if m.blackcastle[0]
         if m.board[63]="bl" then m.blackcastle[1]=false   
         if m.board[56]="bl" then m.blackcastle[2]=false    
-        if m.board[60]="bl" then m.blackcastle[0]=false'or (not (blackcastle[1] or blackcastle[2]))
-        if m.blackcheck.count()=0 and m.controlw[61]=0 and m.controlw[62]=0
-            if m.board[62]="bl" and m.board[61]="bl" and m.blackcastle[1]
-                m.piecesblack[indexOf(m.piecesblackid,bkposition)].push(62)
+        if m.board[59]="bl" then m.blackcastle[0]=false'or (not (blackcastle[1] or blackcastle[2]))
+        if m.blackcheck.count()=0 and m.controlw[61]=0 and m.controlw[62]=0 and m.controlw[60]=0
+            if m.board[62]="bl" and m.board[61]="bl" and m.board[60]="bl" and m.blackcastle[1]
+                m.piecesblack[indexOf(m.piecesblackid,bkposition)].push(61)
             end if
         end if
-        if m.blackcheck.count()=0 and m.controlw[57]=0 and m.controlw[58]=0 and m.controlw[59]=0
-            if m.board[57]="bl" and m.board[58]="bl" and m.board[59]="bl" and m.blackcastle[2]
-                m.piecesblack[indexOf(m.piecesblackid,bkposition)].push(58)' change indexOf(m.piecesblackid,bkposition) to indexss
+        if m.blackcheck.count()=0 and m.controlw[57]=0 and m.controlw[58]=0 
+            if m.board[57]="bl" and m.board[58]="bl" and m.blackcastle[2]
+                m.piecesblack[indexOf(m.piecesblackid,bkposition)].push(57)' change indexOf(m.piecesblackid,bkposition) to indexss
             end if
         end if
     end if
     if m.whitecastle[0]
         if m.board[7]="bl" then m.whitecastle[1]=false   
         if m.board[0]="bl" then m.whitecastle[2]=false    
-        if m.board[4]="bl" then m.whitecastle[0]=false'or (not (blackcastle[1] or blackcastle[2]))
-        if m.blackcheck.count()=0 and m.controlb[5]=0 and m.controlb[6]=0
-            if m.board[5]="bl" and m.board[6]="bl" and m.whitecastle[1]
-                m.pieceswhite[indexOf(m.pieceswhiteid,wkposition)].push(6)
+        if m.board[3]="bl" then m.whitecastle[0]=false'or (not (blackcastle[1] or blackcastle[2]))
+        if m.whitecheck.count()=0 and m.controlb[5]=0 and m.controlb[6]=0 and m.controlb[4]=0
+            if m.board[4]="bl" and m.board[5]="bl" and m.board[6]="bl" and m.whitecastle[1]
+                m.pieceswhite[indexOf(m.pieceswhiteid,wkposition)].push(5)
             end if
         end if
-        if m.blackcheck.count()=0 and m.controlb[57]=0 and m.controlb[58]=0 and m.controlb[59]=0
-            if m.board[1]="bl" and m.board[2]="bl" and m.board[3]="bl" and m.whitecastle[2]
-                m.pieceswhite[indexOf(m.pieceswhiteid,wkposition)].push(2)' change indexOf(m.piecesblackid,bkposition) to indexss
+        if m.whitecheck.count()=0 and m.controlb[1]=0 and m.controlb[2]=0 
+            if m.board[1]="bl" and m.board[2]="bl" and m.whitecastle[2]
+                m.pieceswhite[indexOf(m.pieceswhiteid,wkposition)].push(1)' change indexOf(m.piecesblackid,bkposition) to indexss
             end if
         end if
     end if        
@@ -488,6 +488,17 @@ sub controlprocedure()
     print FormatJson(m.whitecheck)
     if m.d50move[0]=0 or m.d50move[1]=0 then m.mem=[]
     FEN()
+    templist=m.mem
+    possible=[]
+    A=0
+    'while A < m.mem.count()
+        'if indexOf(m.mem,m.mem[a]) =-1
+            'templist.delete(a)
+        'else 
+            'possible.push(a)
+        'end if
+    'end while
+
     print m.mem
     print m.d50move
 
@@ -558,17 +569,22 @@ sub whitemove(thepiece as integer,themove as integer)
     if moveto=m.enpassent and m.enpassentside<>8
         m.board[m.enpassent+m.enpassentside]="bl"
         a=indexOf(m.piecesloc,moveto+m.enpassentside)
-        print a
-        print FormatJson(m.piecesloc)
         m.top.findNode("piece"+(a).toStr()).visible=false
     end if
-    if moveto=6 and m.board[indexs]="wk" and indexs=4
-        board[63]="bl"
-        board[61]="br"
+    if moveto=5 and m.board[indexs]="wk" and indexs=3
+        m.board[7]="bl"
+        m.board[4]="wr"
+        a=indexOf(m.piecesloc,7)
+        m.top.findNode("piece"+(a).toStr()).translation=[85+65*4+2.5,85+2.5]
+        m.piecesloc[a]=4
     end if
-    if moveto=2 and m.board[indexs]="wk" and indexs=4
-        board[56]="bl"
-        board[59]="br"
+    if moveto=1 and m.board[indexs]="wk" and indexs=3
+        m.board[0]="bl"
+        m.board[2]="wr"
+        a=indexOf(m.piecesloc,0)
+        m.top.findNode("piece"+(a).toStr()).translation=[85+65*2+2.5,85+2.5]
+        m.piecesloc[a]=2
+
     end if
     m.board[moveto]=m.board[indexs]
     m.board[indexs]="bl"
@@ -605,13 +621,19 @@ sub blackmove(thepiece as integer,themove as integer)
         m.top.findNode("piece"+(a).toStr()).visible=false
     end if
         print("valid move")
-    if moveto=62 and m.board[indexs]="bk" and indexs=60
-        board[63]="bl"
-        board[61]="br"
+    if moveto=61 and m.board[indexs]="bk" and indexs=59
+        m.board[63]="bl"
+        m.board[60]="br"
+        a=indexOf(m.piecesloc,63)
+        m.top.findNode("piece"+(a).toStr()).translation=[85+65*4+2.5,85+65*7+2.5]
+        m.piecesloc[a]=60
     end if
-    if moveto=58 and m.board[indexs]="bk" and indexs=60
-        board[56]="bl"
-        board[59]="br"
+    if moveto=57 and m.board[indexs]="bk" and indexs=59
+        m.board[56]="bl"
+        m.board[58]="br"
+        a=indexOf(m.piecesloc,56)
+        m.top.findNode("piece"+(a).toStr()).translation=[85+65*2+2.5,85+65*7+2.5]
+        m.piecesloc[a]=58
     end if
     m.board[moveto]=m.board[indexs]
     m.board[indexs]="bl"
