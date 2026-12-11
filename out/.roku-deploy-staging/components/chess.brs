@@ -191,4 +191,5 @@ sub promation(types as string)
         m.board[m.thissquare]="b"+types
     end if
     m.pieceselection=false
+    m.selection.visible="false"
 end sub

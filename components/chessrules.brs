@@ -1,7 +1,7 @@
 'Fix pawn promotion
 'When pawn promotes does not check the contorol of the new queen
 'Try removing pieces and piecesid to speed it up
-'Pins is still broken
+'removininvalid pins is borken
 function fakeinit()
     m.board=["wr","wn","wb","wk","wq","wb","wn","wr",
      "wp","wp","wp","wp","wp","wp","wp","wp",
@@ -167,10 +167,18 @@ sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer)
     if pinpiece=-1
         return
     end if
+    print "ok"
     while temploop <= m.pieces[pinpiece].count()-1
-        if m.pieces[pinpiece][temploop] mod abs(change)<>a mod abs(change)'fix for all directions###
-            m.pieces[pinpiece].delete(temploop)
-            temploop-=1
+        if abs(change)=1
+            if m.pieces[pinpiece][temploop] mod abs(change)<>a mod abs(change)'fix for all directions###
+                m.pieces[pinpiece].delete(temploop)
+                temploop-=1
+            end if
+        else 
+            if Int(m.pieces[pinpiece][temploop]/abs(change))<>Int(a/abs(change))'fix for all directions###
+                m.pieces[pinpiece].delete(temploop)
+                temploop-=1
+            end if
         end if
         if temploop=m.pieces[pinpiece].count()-1 then exitwhile
         temploop+=1
@@ -188,9 +196,10 @@ sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,chang
     while a+places>0 and a+places<64 and (a) mod 8<>borderL and (a+1) mod 8<>borderR
         places=places+change
         if a+places<0 or a+places>63 or (a) mod 8=borderL or (a+1) mod 8=borderR then exitwhile'Mabye remove +places for mode
-        if Left(m.board[a+places],1)=Left(m.board[a],1) and m.board[a+places]<>"bl" then apin=a+places' put cfpC if break
+        if Left(m.board[a+places],1)=Left(m.board[a],1) and m.board[a+places]<>"bl" and apin=-2 then apin=a+places' put cfpC if break
         if m.board[a+places]<>"bl" 
             if (m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q") and apin<>-2
+                print "it did it"
                 removinginvalidpins(a,apin,change)
             else
                 if apin<>a+places 'and apin<>-2
@@ -287,7 +296,7 @@ sub slidepiece(a as integer, color as integer, change as integer, lefthit =-2 as
     while hitpiece=0
         places=places+change
         
-        if a+places>63 or a+places<0 or (a+1) mod 8=righthit or (a) mod 8=lefthit
+        if a+places>63 or a+places<0 'or (a+1) mod 8=righthit or (a) mod 8=lefthit
             exitwhile
         end if
         if (a+places+1) mod 8=righthit or (a+places) mod 8=lefthit or m.board[(a+places)]<>"bl"
