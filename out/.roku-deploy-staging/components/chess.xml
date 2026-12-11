@@ -3,7 +3,7 @@
 <script type="text/brightscript" uri="pkg:/components/chess.brs" />
 <script type="text/brightscript" uri="pkg:/components/chessrules.brs" />
 	<children>
-       
+    
        <Poster
        id="myPoster"
        uri="pkg:/images/chess_board.png"
@@ -12,9 +12,7 @@
        translation="[20, 20]" />
        <Label id="gamefinish"
        text="White wins"
-       translation="[700,380]"
-
-        />
+       translation="[700,380]"/>
 
       <Label id="myLabel" 
       	text="Chess!"
@@ -34,5 +32,14 @@
           text="Resign"
           height="58"
           translation="[700,320]" />
+
+    <Poster
+    id="options"
+    uri="pkg:/images/options.png"
+    width="350"
+    height="350"
+    translation="[100,100]"
+    visible="false"
+    />
     </children>
 </component>

@@ -1,11 +1,14 @@
 function init()
     fakeinit()
     m.menuonfoucs=true
+    m.pieceselection=false
+    m.thissquare=0
     m.xposition=540
     m.yposition=345
     m.selctedselctedsquare=-2
     m.top.setFocus(true)
     m.myLabel = m.top.findNode("myLabel")
+    m.selection= m.top.findNode("options")
     m.myStartButton = m.top.findNode("nicebutton")
     m.myResignButton = m.top.findNode("resignbutton")
     m.myLabel.font.size=150
@@ -60,11 +63,13 @@ function init()
     myRectangle.translation = [540, 345]
     m.top.appendChild(myRectangle)
     m.highlighter = m.top.findNode("rect1")
-    
+    poster = m.top.findNode("options")
+    parent = poster.getParent()
+    parent.appendChild(poster)
 end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if press and not m.menuonfoucs and key="OK" then 
+    if press and not m.menuonfoucs and key="OK" and not m.pieceselection then 
         if m.selctedselctedsquare =-2
             m.selctedselctedsquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             if not listHas(m.piecesid,m.selctedselctedsquare) then m.selctedselctedsquare=-2
@@ -83,8 +88,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 m.validmovesss=m.pieces[indexOf(m.piecesid,m.selctedselctedsquare)]
             end if
         else
+            m.thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
-            tempid=indexOf(m.piecesloc,m.selctedselctedsquare)
+            m.tempid=indexOf(m.piecesloc,m.selctedselctedsquare)
             if listHas(m.validmovesss,thissquare)
                 if indexOf(m.piecesloc,thissquare)<>-1 and listHas(m.validmovesss,thissquare)
                     a=indexOf(m.piecesloc,thissquare)
@@ -92,17 +98,16 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                     m.piecesloc[a]=-1
                 end if
                 if m.turn=1
-                    print("hello??")
                     whitemove(m.selctedselctedsquare,thissquare)
                     m.turn=0
                 else
                     blackmove(m.selctedselctedsquare,thissquare)
                     m.turn=1
                 end if
-                m.piecesloc[tempid]=thissquare
-                controlprocedure()
-                zxcv=m.top.findNode("piece"+(tempid).toStr())
-                asdf=thissquare
+                m.piecesloc[m.tempid]=thissquare
+                if not m.pieceselection then controlprocedure()
+                zxcv=m.top.findNode("piece"+(m.tempid).toStr())
+                asdf=m.thissquare
                 zxcv.translation=[85+65*(8*(asdf/8-Int(asdf/8)))+2.5,85+65*Int((asdf)/8)+2.5]
             end if
             for a=0 to 27
@@ -113,7 +118,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
         
     end if
-    if press and key="down"  then
+    if press and key="down" and not m.pieceselection  then
         if m.menuonfoucs then
             m.myResignButton.setFocus(true)
         else 
@@ -123,18 +128,18 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             end if
         end if 
     end if
-    if press and key="up" then
+    if press and key="up" and not m.pieceselection then
         if  m.menuonfoucs then
             m.myStartButton.setFocus(true)
         else 
-            if m.yposition>85 then
+            if m.yposition>85 and not m.pieceselection then
                 m.yposition-=65
                 m.highlighter.translation=[m.xposition,m.yposition]
             end if 
         end if 
     end if
     
-    if press and key="right" and not m.menuonfoucs then
+    if press and key="right" and not m.menuonfoucs and not m.pieceselection then
         if m.xposition<540 then
             m.xposition+=65
             m.highlighter.translation=[m.xposition,m.yposition]
@@ -144,13 +149,13 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
              m.highlighter.color = "0x00000000"   
         end if
     end if
-    if press and key="left" and not m.menuonfoucs then
+    if press and key="left" and not m.menuonfoucs and not m.pieceselection then
         if m.xposition>85 then
             m.xposition-=65
             m.highlighter.translation=[m.xposition,m.yposition]
         end if        
     end if
-    if press and key="left" and m.menuonfoucs then
+    if press and key="left" and m.menuonfoucs and not m.pieceselection then
         m.highlighter.color = "0x00FFFF73"
         m.xposition=540
         m.yposition=345
@@ -160,4 +165,31 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         print m.xposition
         print m.yposition
     end if 
+    if  m.pieceselection and press and key="replay"
+        promation("r")
+    end if
+    if  m.pieceselection and press and key="options"
+        promation("q")
+    end if
+    if  m.pieceselection and press and key="rewind"
+        promation("b")
+    end if
+    if  m.pieceselection and press and key="fastforward"
+        promation("n")
+    end if
 end function 
+
+
+sub promation(types as string)
+    a=indexOf(m.piecesloc,m.thissquare)
+    print(a)
+    if m.turn=0
+        m.top.findNode("piece"+(a).toStr()).uri = "pkg:/images/"+"w"+types+".png" 
+        m.board[m.thissquare]="w"+types
+    else
+        m.top.findNode("piece"+(a).toStr()).uri = "pkg:/images/"+"b"+types+".png" 
+        m.board[m.thissquare]="b"+types
+    end if
+    m.pieceselection=false
+    m.selection.visible="false"
+end sub

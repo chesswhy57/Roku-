@@ -1,7 +1,7 @@
 'Fix pawn promotion
 'When pawn promotes does not check the contorol of the new queen
 'Try removing pieces and piecesid to speed it up
-'Error in valid kings move when in check
+'Pins is still broken
 function fakeinit()
     m.board=["wr","wn","wb","wk","wq","wb","wn","wr",
      "wp","wp","wp","wp","wp","wp","wp","wp",
@@ -84,7 +84,7 @@ sub FEN()
     count=0
     for i=0 to 7
         count=0
-        for k=0 to 7
+        for k=0 to 7 
             if m.board[i*8+k]="bl"
                 count=count+1
             end if
@@ -193,7 +193,7 @@ sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,chang
             if (m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q") and apin<>-2
                 removinginvalidpins(a,apin,change)
             else
-                if apin<>a+places and apin<>-2
+                if apin<>a+places 'and apin<>-2
                     apin=-2
                     exitwhile
                 end if
@@ -332,7 +332,7 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
     m.piecesid.push(a)
     m.pieces.push([])
     if color="w" then
-        if a>55 then m.board[a]="wq" 'return     
+        'if a>55 then m.board[a]="wq" 'return     
         
         if (a+1) mod 8 <>0
             m.controlw[(a+9)]=m.controlw[(a+9)]+1
@@ -351,7 +351,7 @@ sub checkpawn(a as integer,color as string,ids=-20 as integer)
             end if
         end if
     else
-        if a<8 then m.board[a]="bq" 'return     
+        'if a<8 then m.board[a]="bq" 'return     
         if (a+1) mod 8 <>0
             m.controlb[(a-7)]=m.controlb[(a-7)]-1
             if a-7= indexOf(m.board,"wk") then m.whitecheck.push(a)
@@ -566,6 +566,11 @@ sub whitemove(thepiece as integer,themove as integer)
             m.enpassent=moveto-8
             m.enpassentside=8
     end if
+    if m.board[indexs]="wp" and moveto>55 
+        m.selection.visible="true"
+        m.pieceselection=true
+        
+    end if
     if moveto=m.enpassent and m.enpassentside<>8
         m.board[m.enpassent+m.enpassentside]="bl"
         a=indexOf(m.piecesloc,moveto+m.enpassentside)
@@ -615,6 +620,11 @@ sub blackmove(thepiece as integer,themove as integer)
             m.enpassent=moveto+8
             m.enpassentside=-8
     end if
+    if m.board[indexs]="bp" and moveto<8
+        m.board[indexs]="wq"
+        a=indexOf(m.piecesloc,indexs)
+        m.top.findNode("piece"+(a).toStr()).uri = "pkg:/images/bq.png" 
+    end if
     if moveto=m.enpassent and m.enpassentside<>-8
         m.board[m.enpassent+m.enpassentside]="bl"
         a=indexOf(m.piecesloc,moveto+m.enpassentside)
@@ -643,7 +653,6 @@ sub blackmove(thepiece as integer,themove as integer)
     end if
     print("En  "+m.enpassent.toStr())
     
-'             #Casstle
 end sub
 
 ' #/////////////////////////////////////////////////////////////////////
