@@ -88,6 +88,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 m.validmovesss=m.pieces[indexOf(m.piecesid,m.selctedselctedsquare)]
             end if
         else
+            
             m.thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             thissquare=(m.xposition-85)/65+((m.yposition-85)/65)*8
             m.tempid=indexOf(m.piecesloc,m.selctedselctedsquare)
@@ -101,7 +102,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                     whitemove(m.selctedselctedsquare,thissquare)
                     m.turn=0
                 else
+
                     blackmove(m.selctedselctedsquare,thissquare)
+                    m.moves=m.moves+1
                     m.turn=1
                 end if
                 m.piecesloc[m.tempid]=thissquare

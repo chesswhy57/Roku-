@@ -25,6 +25,7 @@ function fakeinit()
     m.piecesid=[]
     m.pieces=[]
     m.turn=1
+    m.moves=1
     m.pieceswhite=[]
     m.pieceswhiteid=[]
     m.piecesblack=[]
@@ -34,7 +35,7 @@ function fakeinit()
     m.enpassent=-1
     m.enpassentside=0
     m.d50move=[0,0]'capture, pawn
-    m.whitecastle=[True,True,True]' not Kingmoved,Kingside rook not moved,queenside rook not moved
+    m.whitecastle=[True,True,True]' queen , king ,king moved
     m.blackcastle=[True,True,True]
     m.gameover=False
     m.abcindex =["a","b","c","d","e","f","g","h"] 'for locate
@@ -82,13 +83,14 @@ end function
 sub FEN()
     tempstring=""
     count=0
-    for i=0 to 7
+    for i=7 to 0 step -1 
         count=0
-        for k=0 to 7 
+        for k=7 to 0 step -1
             if m.board[i*8+k]="bl"
                 count=count+1
             end if
             if m.board[i*8+k]<>"bl"
+                
                 t=right(m.board[i*8+k],1)
                 if Left(m.board[i*8+k],1)="w" then t=UCase(right(m.board[i*8+k],1))
                 if count<>0
@@ -99,11 +101,37 @@ sub FEN()
                 end if
                 count=0
             end if
+            
         end for
-        if count=8 
-            tempstring=tempstring+"8"
-        end if
+        if count<>0 then tempstring=tempstring+count.toStr()
+        if not i=0 then tempstring=tempstring+"/"   
     end for
+    if m.turn =1 
+        tempstring=tempstring+" w "
+    else
+        tempstring=tempstring+" b "
+    end if
+    if  not(m.whitecastle[0] or m.whitecastle[1] or m.blackcastle[0] or m.blackcastle[1])
+        tempstring=tempstring+"-"
+    else
+        if m.whitecastle[1] then tempstring=tempstring+"K"
+        if m.whitecastle[0] then tempstring=tempstring+"Q"
+        if m.blackcastle[1] then tempstring=tempstring+"k"
+        if m.blackcastle[0] then tempstring=tempstring+"q"
+    end if
+    sad=["h","g","f","e","d","c","b","a"]
+    if m.enpassent=0
+        tempstring=tempstring+" - "
+    else
+        hi = sad[m.enpassent mod 8].toStr()+(Int(m.enpassent/8)+1).toStr()
+        tempstring=tempstring+" "+hi.toStr()+" "
+    end if
+    if m.d50move[0]>m.d50move[1]
+        tempstring=tempstring+m.d50move[1].toStr()+" "
+    else
+        tempstring=tempstring+m.d50move[0].toStr()+" "
+    end if
+    tempstring=tempstring+m.moves.toStr()
     m.mem.push(tempstring)
 
 end sub
@@ -160,7 +188,7 @@ function removinginvalidmove(piecestemp,piecestempid,sidebw as string)' might ch
 end function
 ' #############################################
 ' ###################Fix vvvvvvvv######################
-sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer)
+sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer, places as integer)
     print("reached removinginvalidpins")
     pinpiece=indexOf(m.piecesid,thepinpiece)
     temploop=0
@@ -169,13 +197,13 @@ sub removinginvalidpins(a as integer,thepinpiece as integer,change as integer)
     end if
     print "ok"
     while temploop <= m.pieces[pinpiece].count()-1
-        if abs(change)=1
-            if m.pieces[pinpiece][temploop] mod abs(change)<>a mod abs(change)'fix for all directions###
+        if not abs(change)=1'try combining it??
+            if m.pieces[pinpiece][temploop] mod abs(change)<>a mod abs(change) and m.pieces[pinpiece][temploop]<>places 'fix for all directions###
                 m.pieces[pinpiece].delete(temploop)
                 temploop-=1
             end if
         else 
-            if Int(m.pieces[pinpiece][temploop]/abs(change))<>Int(a/abs(change))'fix for all directions###
+            if Int(m.pieces[pinpiece][temploop]/abs(change))<>Int(a/abs(change)) and m.pieces[pinpiece][temploop]<>places
                 m.pieces[pinpiece].delete(temploop)
                 temploop-=1
             end if
@@ -200,7 +228,7 @@ sub checkforpins(a as integer,borderL=-3 as integer,borderR=-3 as integer ,chang
         if m.board[a+places]<>"bl" 
             if (m.board[a+places]=cfpOC+types or m.board[a+places]=cfpOC+"q") and apin<>-2
                 print "it did it"
-                removinginvalidpins(a,apin,change)
+                removinginvalidpins(a,apin,change,a+places)
             else
                 if apin<>a+places 'and apin<>-2
                     apin=-2
@@ -412,10 +440,15 @@ sub controlprocedure()
 '    The try parts 
     if indexOf(m.piecesblackid,bkposition)=-1 then blackKingValidMove=false
     if indexOf(m.pieceswhiteid,wkposition)=-1 then whiteKingValidMove=false 
+    print blackKingValidMove
     if blackKingValidMove
         indexss=indexOf(m.piecesblackid,bkposition)
         hi=0
-        while m.piecesblack[indexss].count()<=hi
+        print "hi"
+        print hi
+        print m.piecesblack[indexss].count()
+        while m.piecesblack[indexss].count()>hi
+            print m.controlw[m.piecesblack[indexss][hi]]
             if m.controlw[m.piecesblack[indexss][hi]]<>0 
                 m.piecesblack[indexss].delete(hi)'might cahnge indexss to indexOf(m.piecesblackid.index,bkposition)
                 hi--
@@ -426,7 +459,11 @@ sub controlprocedure()
     if whiteKingValidMove
         indexss=indexOf(m.pieceswhiteid,wkposition)
         hi=0
-        while m.pieceswhite[indexss].count()<=hi
+        
+        while m.pieceswhite[indexss].count()>hi
+            print "hi"
+            print hi
+            print m.pieceswhite[indexss][hi]
             if m.controlb[m.pieceswhite[indexss][hi]]<>0 
                 m.pieceswhite[indexss].delete(hi)'might cahnge indexss to indexOf(m.piecesblackid.index,bkposition)
                 hi--
@@ -434,32 +471,41 @@ sub controlprocedure()
             hi++
         end while
     end if
-    if m.blackcastle[0]
-        if m.board[63]="bl" then m.blackcastle[1]=false   
-        if m.board[56]="bl" then m.blackcastle[2]=false    
-        if m.board[59]="bl" then m.blackcastle[0]=false'or (not (blackcastle[1] or blackcastle[2]))
+    if m.blackcastle[2]
+        if m.board[63]="bl" then m.blackcastle[0]=false   
+        if m.board[59]="bl" or not (m.blackcastle[0] or m.blackcastle[1]) then 
+            m.blackcastle[2]=false    
+            m.blackcastle[1]=false  
+            m.blackcastle[0]=false  
+        end if
+        if m.board[56]="bl" then m.blackcastle[1]=false
+        
         if m.blackcheck.count()=0 and m.controlw[61]=0 and m.controlw[62]=0 and m.controlw[60]=0
-            if m.board[62]="bl" and m.board[61]="bl" and m.board[60]="bl" and m.blackcastle[1]
+            if m.board[62]="bl" and m.board[61]="bl" and m.board[60]="bl" and m.blackcastle[0]
                 m.piecesblack[indexOf(m.piecesblackid,bkposition)].push(61)
             end if
         end if
         if m.blackcheck.count()=0 and m.controlw[57]=0 and m.controlw[58]=0 
-            if m.board[57]="bl" and m.board[58]="bl" and m.blackcastle[2]
+            if m.board[57]="bl" and m.board[58]="bl" and m.blackcastle[1]
                 m.piecesblack[indexOf(m.piecesblackid,bkposition)].push(57)' change indexOf(m.piecesblackid,bkposition) to indexss
             end if
         end if
     end if
-    if m.whitecastle[0]
-        if m.board[7]="bl" then m.whitecastle[1]=false   
-        if m.board[0]="bl" then m.whitecastle[2]=false    
-        if m.board[3]="bl" then m.whitecastle[0]=false'or (not (blackcastle[1] or blackcastle[2]))
+    if m.whitecastle[2]
+        if m.board[7]="bl" then m.whitecastle[0]=false   
+        if m.board[3]="bl" or not (m.whitecastle[0] or m.whitecastle[1]) then
+            m.whitecastle[1]=false    
+            m.whitecastle[0]=false    
+            m.whitecastle[2]=false    
+        end if
+        if m.board[0]="bl" then m.whitecastle[1]=false
         if m.whitecheck.count()=0 and m.controlb[5]=0 and m.controlb[6]=0 and m.controlb[4]=0
-            if m.board[4]="bl" and m.board[5]="bl" and m.board[6]="bl" and m.whitecastle[1]
+            if m.board[4]="bl" and m.board[5]="bl" and m.board[6]="bl" and m.whitecastle[0]
                 m.pieceswhite[indexOf(m.pieceswhiteid,wkposition)].push(5)
             end if
         end if
         if m.whitecheck.count()=0 and m.controlb[1]=0 and m.controlb[2]=0 
-            if m.board[1]="bl" and m.board[2]="bl" and m.whitecastle[2]
+            if m.board[1]="bl" and m.board[2]="bl" and m.whitecastle[1]
                 m.pieceswhite[indexOf(m.pieceswhiteid,wkposition)].push(1)' change indexOf(m.piecesblackid,bkposition) to indexss
             end if
         end if
@@ -507,10 +553,8 @@ sub controlprocedure()
             'possible.push(a)
         'end if
     'end while
-
     print m.mem
     print m.d50move
-
 end sub
 
 sub checkcontrol()
@@ -559,13 +603,11 @@ sub whitemove(thepiece as integer,themove as integer)
 
     m.d50move[0]=m.d50move[0]+1
     m.d50move[1]=m.d50move[1]+1
-
     if m.pieceswhite.count()=0 or (m.pieceswhite.count())=0 or m.d50move[0]=100 or m.d50move[1]=100 
         gameover=True
         print("Game is over")
         return
     end if
-    
     moveto=themove
     indexs=thepiece
     if m.board[indexs]="wp" then m.d50move[1]=0
@@ -606,12 +648,10 @@ sub whitemove(thepiece as integer,themove as integer)
         m.enpassent=-1
         m.enpassentside=0
     end if
-    print("En"+m.enpassent.toStr())
-    
+    print("En"+m.enpassent.toStr()) 
 end sub
 
 sub blackmove(thepiece as integer,themove as integer)
-
     m.d50move[0]=m.d50move[0]+1
     m.d50move[1]=m.d50move[1]+1
 
@@ -620,7 +660,6 @@ sub blackmove(thepiece as integer,themove as integer)
         print("Game is over")
         return
     end if
-    
     moveto=themove
     indexs=thepiece
     if m.board[indexs]="bp" then m.d50move[1]=0
@@ -661,12 +700,5 @@ sub blackmove(thepiece as integer,themove as integer)
         m.enpassentside=0
     end if
     print("En  "+m.enpassent.toStr())
-    
 end sub
-
-' #/////////////////////////////////////////////////////////////////////
-' #/////////////////////////////////////////////////////////////////////
-' #/////////////////////////////////////////////////////////////////////
-' #/////////////////////////////////////////////////////////////////////
-
 
